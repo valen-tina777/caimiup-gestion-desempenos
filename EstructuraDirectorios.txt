@@ -1,0 +1,73 @@
+COLEGIOS/                                       # Raíz del proyecto
+│
+├── doc/                                        # Documentación
+│   ├── modelo_bd.sql                           # Script SQL del modelo de datos
+│   ├── arquitectura.md                         # Decisiones de arquitectura
+│   └── funcionalidades/                        # Doc por funcionalidad
+│       └── login.md
+│
+├── backend/                                    # API FastAPI
+│   └── app/
+│       ├── __init__.py
+│       ├── main.py                             # Registra todos los routers
+│       ├── .env                                # Variables de entorno
+│       │
+│       ├── core/                               # Infraestructura compartida
+│       │   ├── __init__.py
+│       │   ├── database.py                     # Conexión PostgreSQL
+│       │   ├── security.py                     # JWT
+│       │   └── dependencies.py                 # get_db, get_current_user
+│       │
+│       └── modules/                            # Módulos de la aplicación
+│           ├── __init__.py
+│           ├── administracion/                 # Módulo administración
+│           │   ├── __init__.py
+│           │   └── (funcionalidades)
+│           │
+│           └── publico/                        # Módulo público
+│               ├── __init__.py
+│               └── login/                      # Funcionalidad login
+│                   ├── __init__.py
+│                   ├── router.py               # Endpoints: POST /login, /seleccionar-rol
+│                   ├── service.py              # Lógica: verificar password, armar menú
+│                   ├── schemas.py              # Pydantic: LoginRequest, TokenResponse
+│                   └── repository.py           # Queries: usuario, roles, menú
+│
+├── frontend/                                   # Aplicación React + Vite
+│   └── src/
+│       ├── main.jsx                            # Punto de entrada React
+│       ├── App.jsx                             # Rutas principales React Router
+│       ├── index.css                           # Estilos globales + layout + login
+│       │
+│       ├── copiamain/                          # Archivos base protegidos
+│       │   ├── App.jsx                         # Copia de respaldo
+│       │   ├── index.css                       # Copia de respaldo
+│       │   └── main.jsx                        # Copia de respaldo
+│       │
+│       ├── core/                               # Infraestructura compartida
+│       │   ├── AuthContext.jsx                 # Estado global: usuario, rol, menú
+│       │   ├── axiosConfig.js                  # Instancia axios + interceptor JWT
+│       │   ├── MainLayout.jsx                  # Navbar + Sidebar + Outlet
+│       │   ├── Navbar.jsx                      # Barra superior con avatar y menú
+│       │   ├── Sidebar.jsx                     # Menú dinámico por rol
+│       │   └── PrivateRoute.jsx                # Protección de rutas autenticadas
+│       │
+│       └── modules/                            # Módulos de la aplicación
+│           ├── administracion/                 # Módulo administración
+│           │   └── (funcionalidades)
+│           │
+│           └── publico/                        # Módulo público
+│               └── login/                      # Funcionalidad login
+│                   ├── components/
+│                   │   ├── LoginForm.jsx        # Formulario usuario/password
+│                   │   └── RolSelector.jsx      # Lista de roles seleccionables
+│                   ├── pages/
+│                   │   └── index.jsx            # Orquesta paso 1 y paso 2
+│                   └── services/
+│                       └── login.api.js         # Llamadas al backend
+│
+├── requerimientosBackend.txt                   # Paquetes Python
+├── ejecutar.bat                                # Levanta todos los servicios
+├── crearEstructura inicial de directorios.bat  # Crea carpetas y archivos vacíos
+├── _iniciar_backend.bat                        # Generado automáticamente por ejecutar.bat
+└── _iniciar_frontend.bat                       # Generado automáticamente por ejecutar.bat

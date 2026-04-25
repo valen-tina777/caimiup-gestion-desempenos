@@ -1,0 +1,155 @@
+INSERT INTO nivel (id_nivel, nombre_nivel, descripcion_nivel) VALUES
+( 1,'Preescolar', 'Nivel inicial de la educación básica que comprende los grados prejardín, jardín y transición.'),
+( 2,'Básica Primaria', 'Nivel de educación básica que comprende los grados primero a quinto.'),
+( 3,'Básica Secundaria', 'Nivel de educación básica que comprende los grados sexto a noveno.'),
+( 4,'Media Vocacional', 'Nivel de educación media que comprende los grados décimo y undécimo.');
+
+INSERT INTO grado ( id_grado, id_nivel, nombre_grado, descripcion_grado) VALUES
+( 101, 1, 'Prejardín', 'Primer grado del nivel preescolar.'),
+( 102, 1, 'Jardín', 'Segundo grado del nivel preescolar.'),
+( 103, 1, 'Transición', 'Grado de transición previo a la educación básica primaria.');
+
+INSERT INTO grado (id_grado,id_nivel, nombre_grado, descripcion_grado) VALUES
+( 201, 2, 'Primero', 'Primer grado de la educación básica primaria.'),
+( 202, 2, 'Segundo', 'Segundo grado de la educación básica primaria.'),
+( 203,2, 'Tercero', 'Tercer grado de la educación básica primaria.'),
+( 204,2, 'Cuarto', 'Cuarto grado de la educación básica primaria.'),
+( 205,2, 'Quinto', 'Quinto grado de la educación básica primaria.');
+
+INSERT INTO grado ( id_grado,id_nivel, nombre_grado, descripcion_grado) VALUES
+( 306, 3, 'Sexto', 'Primer grado de la educación básica secundaria.'),
+( 307, 3, 'Séptimo', 'Segundo grado de la educación básica secundaria.'),
+( 308, 3, 'Octavo', 'Tercer grado de la educación básica secundaria.'),
+( 309, 3, 'Noveno', 'Cuarto grado de la educación básica secundaria.');
+
+INSERT INTO grado (id_grado,id_nivel, nombre_grado, descripcion_grado) VALUES
+( 410,4, 'Décimo', 'Primer grado de la educación media vocacional.'),
+( 411,4 , 'Undécimo', 'Segundo grado de la educación media vocacional.');
+
+
+
+INSERT INTO area ( id_grado, nombre_area, descripcion_area) VALUES
+(201, 'Matemáticas', 'Desarrollo del pensamiento lógico-matemático en prejardín.'),
+(201, 'Lenguaje', 'Estimulación del lenguaje oral en prejardín.'),
+
+(202, 'Matemáticas', 'Nociones básicas de cantidad y forma en jardín.'),
+(202, 'Lenguaje', 'Fortalecimiento del lenguaje oral en jardín.'),
+
+(203, 'Matemáticas', 'Pensamiento lógico y nociones numéricas en transición.'),
+(203, 'Lenguaje', 'Inicio del proceso lector y escritor en transición.');
+
+INSERT INTO area ( id_grado, nombre_area, descripcion_area) VALUES
+(204, 'Matemáticas', 'Operaciones básicas y pensamiento numérico en primero.'),
+(204, 'Lenguaje', 'Lectura y escritura inicial en primero.'),
+
+(205, 'Matemáticas', 'Suma y resta con números naturales en segundo.'),
+(205, 'Lenguaje', 'Comprensión lectora y producción escrita en segundo.'),
+
+(306, 'Matemáticas', 'Multiplicación y división en tercero.'),
+(306, 'Lenguaje', 'Lectura comprensiva y escritura estructurada en tercero.'),
+
+(307, 'Matemáticas', 'Resolución de problemas matemáticos en cuarto.'),
+(307, 'Lenguaje', 'Análisis de textos narrativos en cuarto.'),
+
+(308, 'Matemáticas', 'Pensamiento lógico y aritmético en quinto.'),
+(308, 'Lenguaje', 'Producción textual y comprensión lectora en quinto.');
+
+INSERT INTO area ( id_grado, nombre_area, descripcion_area) VALUES
+(309, 'Matemáticas', 'Introducción al álgebra y geometría en sexto.'),
+(309, 'Lenguaje', 'Comprensión y producción textual en sexto.'),
+
+(410, 'Matemáticas', 'Operaciones algebraicas básicas en séptimo.'),
+(410, 'Lenguaje', 'Análisis de textos narrativos y argumentativos en séptimo.'),
+
+(411, 'Matemáticas', 'Álgebra y geometría plana en octavo.'),
+(411, 'Lenguaje', 'Lectura crítica y escritura argumentativa en octavo.');
+
+
+
+INSERT INTO persona (id_persona, tipo_documento_identidad, numero_documento_identidad, nombres, apellidos, fecha_nacimiento, estado_civil, pais_residencia, ciudad_residencia, email, tipo_sangre)
+VALUES 
+(111, 'CC', '1010101', 'Juan', 'Pérez', '1990-05-15', 'Soltero', 'Colombia', 'Bogotá', 'juan.perez@email.com', 'O+'),
+(222, 'CC', '2020202', 'Maria', 'García', '1985-08-22', 'Casado', 'Colombia', 'Medellín', 'maria.garcia@email.com', 'A+'),
+(333, 'CE', '3030303', 'Alex', 'Smith', '1992-11-30', 'Union Libre', 'Colombia', 'Cali', 'alex.smith@email.com', 'AB-'),
+(444, 'CC', '4040404', 'Elena', 'Rodríguez', '1995-02-10', 'Soltero', 'Colombia', 'Barranquilla', 'elena.rod@email.com', 'O-');
+
+INSERT INTO usuario (id_persona, login, password, estado)
+VALUES 
+(111, '111', '111', 'Activo'),
+(222, '222', '222', 'Activo'),
+(333, '333', '333', 'Activo'),
+(444, '444', '444', 'Inactivo');
+
+-- Insertar los tres roles solicitados
+-- Se asume que el SERIAL iniciará en 1 (1: Administrador, 2: Profesor, 3: Estudiante)
+INSERT INTO rol (nombre_rol, descripcion) VALUES 
+('Administrador', 'Acceso total a la gestión de la plataforma'),
+('Profesor', 'Gestión de cursos, calificaciones y contenidos'),
+('Estudiante', 'Acceso a material de estudio y realización de actividades');
+
+-- 3. Asignar los roles a los usuarios específicos
+-- Usuario 111 -> Administrador (ID 1)
+-- Usuario 222 -> Profesor (ID 2)
+-- Usuario 333 -> Estudiante (ID 3)
+-- Usuario 444 -> Estudiante (ID 3)
+
+INSERT INTO usuario_rol (id_persona, id_rol)
+VALUES 
+(111, (SELECT id_rol FROM rol WHERE nombre_rol = 'Administrador')),
+(222, (SELECT id_rol FROM rol WHERE nombre_rol = 'Profesor')),
+(333, (SELECT id_rol FROM rol WHERE nombre_rol = 'Estudiante')),
+(444, (SELECT id_rol FROM rol WHERE nombre_rol = 'Estudiante'));
+
+-- modulos
+INSERT INTO modulo (id_modulo, nombre_corto_modulo, nombre_modulo, descripcion_modulo) VALUES 
+(1, 'ADMIN', 'Administración', 'Gestión de usuarios, roles, configuración académica y matrícula '),
+(2, 'EVAL', 'Evaluación', 'Gestión de desempeños, registro de notas y reportes ');
+
+-- funcionalidades modulo de Administración
+INSERT INTO funcionalidad (id_funcionalidad, nombre_corto_funcionalidad, nombre_funcionalidad, descripcion_funcionalidad, id_modulo, ruta) VALUES 
+(101, 'USR_GESTION', 'Gestión de usuarios', 'CRUD de usuarios más asignación de roles al usuario seleccionado', 1, '/admin/usuarios'),
+(102, 'ROL_GESTION', 'Gestión de Roles', 'CRUD sobre Roles más asignación de permisos sobre funcionalidades', 1, '/admin/roles'),
+(103, 'MOD_GESTION', 'Gestión de módulos', 'CRUD sobre módulos y funcionalidades del sistema', 1, '/admin/modulos'),
+(104, 'PLAN_ESTUDIO', 'Plan de estudio', 'Asignaturas agrupadas por áreas en cada grado y nivel', 1, '/config/plan-estudio'),
+(105, 'ANIO_ESCOLAR', 'Planificación año', 'Crear Años escolares, periodos y activar año actual', 1, '/config/calendario'),
+(106, 'RESP_ACAD', 'Responsabilidad acad', 'Asignación de titular a grupos y docentes a materias', 1, '/config/responsabilidades'),
+(107, 'MATRICULA', 'Matricula', 'Registrar estudiante matriculado en año, grado y grupo', 1, '/matricula/registro'),
+(108, 'DOC_GESTION', 'Gestión de Docentes', 'Crear, modificar información de docentes', 1, '/matricula/docentes'),
+(109, 'EST_GESTION', 'Gestión estudiantes', 'Crear, modificar información de Estudiantes', 1, '/matricula/estudiantes');
+
+-- funcionalidades modulo de evaluacion
+
+INSERT INTO funcionalidad (id_funcionalidad, nombre_corto_funcionalidad, nombre_funcionalidad, descripcion_funcionalidad, id_modulo, ruta) VALUES 
+(201, 'DESEMP_PER', 'Desempeños periodo', 'Docente selecciona, edita o crea desempeños para la asignatura', 2, '/eval/desempenos'),
+(202, 'NOTAS_PER', 'Registro de notas', 'Registrar nota definitiva de una Asignatura en el periodo', 2, '/eval/notas'),
+(203, 'COND_PER', 'Registro Conducta', 'Titular registra nota de Conducta y observaciones', 2, '/eval/conducta'),
+(204, 'BOLETIN_GEN', 'Generación de Boletín', 'Generar reportes de calificaciones de los estudiantes del grupo', 2, '/eval/reportes');
+
+-- permisos para Administrador
+-- Acceso a todas las funcionalidades del módulo de Administración (101 a 109)
+INSERT INTO rol_funcionalidad (id_rol, id_funcionalidad) VALUES 
+(1, 101), -- Gestión de usuarios
+(1, 102), -- Gestión de Roles
+(1, 103), -- Gestión de módulos y funcionalidades
+(1, 104), -- Gestión de plan de estudio
+(1, 105), -- Planificación de año escolar
+(1, 106), -- Responsabilidad académica
+(1, 107), -- Matrícula
+(1, 108), -- Gestión de Docentes
+(1, 109); -- Gestión de estudiantes
+
+-- permisos para Profesor
+-- Acceso a funcionalidades operativas y de evaluación
+INSERT INTO rol_funcionalidad (id_rol, id_funcionalidad) VALUES 
+(2, 106), -- Responsabilidad académica (para ver sus grupos asignados) 
+(2, 201), -- Gestión de Desempeños periodo 
+(2, 202), -- Registro de notas por periodo 
+(2, 203), -- Registro de Conducta por periodo 
+(2, 204); -- Generación de Boletín por periodo
+
+-- permisos para estudiante
+-- Acceso limitado a consulta de reportes y boletines
+INSERT INTO rol_funcionalidad (id_rol, id_funcionalidad) VALUES 
+(3, 204); -- Generación de Boletín (Consulta de sus propias notas)
+
+

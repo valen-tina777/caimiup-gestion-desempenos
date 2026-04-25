@@ -1,0 +1,32 @@
+# ── Python / Backend ─────────────────────────────
+venv/
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.env
+*.egg-info/
+dist/
+build/
+
+# ── Node / Frontend ──────────────────────────────
+node_modules/
+dist/
+.cache/
+
+# ── Archivos generados por ejecutar.bat ──────────
+_iniciar_backend.bat
+_iniciar_frontend.bat
+frontend_temp/
+
+# ── VSCode ───────────────────────────────────────
+.vscode/
+
+# ── Sistema operativo ────────────────────────────
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# ── Logs ─────────────────────────────────────────
+*.log
+npm-debug.log*
