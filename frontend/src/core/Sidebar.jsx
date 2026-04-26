@@ -8,7 +8,6 @@ export default function Sidebar() {
   const navigate = useNavigate()
   const [moduloAbierto, setModuloAbierto] = useState(null)
 
-  // Sin sesión: sidebar vacío con solo el marco
   if (!auth.token) {
     return <aside className="sidebar" />
   }
@@ -36,7 +35,7 @@ export default function Sidebar() {
               }
             >
               <i className="bi bi-folder" />
-              {modulo.nombre_modulo}
+              {modulo.nombre_modulo || modulo.carpeta_modulo}
               <i className={`bi ms-auto ${
                 moduloAbierto === modulo.id_modulo
                   ? 'bi-chevron-up' : 'bi-chevron-down'
@@ -50,10 +49,12 @@ export default function Sidebar() {
                   <li key={func.id_funcionalidad}>
                     <button
                       className="sidebar-func w-100 text-start d-flex align-items-center gap-2"
-                      onClick={() => navigate(func.ruta)}
+                      onClick={() => navigate(
+                        `/app/${modulo.carpeta_modulo}/${func.carpeta_funcionalidad}`
+                      )}
                     >
                       <i className="bi bi-file-text" />
-                      {func.nombre_funcionalidad}
+                      {func.nombre_funcionalidad || func.carpeta_funcionalidad}
                     </button>
                   </li>
                 ))}

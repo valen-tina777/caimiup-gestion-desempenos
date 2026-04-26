@@ -25,13 +25,12 @@ class LoginRolesResponse(BaseModel):
 # ── Menú ──────────────────────────────────────────────────
 class FuncionalidadMenu(BaseModel):
     id_funcionalidad: int
-    nombre_corto: str
+    carpeta_funcionalidad: str
     nombre_funcionalidad: str
-    ruta: str | None = None
 
 class ModuloMenu(BaseModel):
     id_modulo: int
-    nombre_corto: str
+    carpeta_modulo: str
     nombre_modulo: str
     funcionalidades: List[FuncionalidadMenu]
 

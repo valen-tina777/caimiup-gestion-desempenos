@@ -72,15 +72,14 @@ def seleccionar_rol(db: Session, id_persona: int, id_rol: int) -> TokenFinalResp
         if mid not in modulos:
             modulos[mid] = ModuloMenu(
                 id_modulo=mid,
-                nombre_corto=fila["nombre_corto_modulo"],
+                carpeta_modulo=fila["carpeta_modulo"],
                 nombre_modulo=fila["nombre_modulo"],
                 funcionalidades=[]
             )
         modulos[mid].funcionalidades.append(FuncionalidadMenu(
             id_funcionalidad=fila["id_funcionalidad"],
-            nombre_corto=fila["nombre_corto"],
-            nombre_funcionalidad=fila["nombre_funcionalidad"],
-            ruta=fila["ruta"]
+            carpeta_funcionalidad=fila["carpeta_funcionalidad"],
+            nombre_funcionalidad=fila["nombre_funcionalidad"]
         ))
 
     # 3. Token definitivo con rol incluido

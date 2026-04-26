@@ -2,7 +2,7 @@
 import { useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { useAuth } from '../../../../core/AuthContext'
-import { loginUsuario, seleccionarRol } from '../services/login.api'
+import { loginUsuario, seleccionarRol } from '../service.api'
 import LoginForm from '../components/LoginForm'
 import RolSelector from '../components/RolSelector'
 

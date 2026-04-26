@@ -48,18 +48,17 @@ CREATE TABLE usuario_rol (
 
 CREATE TABLE modulo (
     id_modulo SERIAL PRIMARY KEY,
-    nombre_corto_modulo VARCHAR(20) UNIQUE NOT NULL,
+    carpeta_modulo VARCHAR(30) UNIQUE NOT NULL,
     nombre_modulo VARCHAR(100),
     descripcion_modulo TEXT
 );
 
 CREATE TABLE funcionalidad (
     id_funcionalidad SERIAL PRIMARY KEY,
-    nombre_corto_funcionalidad VARCHAR(20) UNIQUE NOT NULL,
+    carpeta_funcionalidad VARCHAR(30)  NOT NULL,
     nombre_funcionalidad VARCHAR(100),
     descripcion_funcionalidad TEXT,
     id_modulo INT NOT NULL,
-    ruta VARCHAR(50),
     FOREIGN KEY (id_modulo) REFERENCES modulo(id_modulo) ON DELETE CASCADE
 );
 

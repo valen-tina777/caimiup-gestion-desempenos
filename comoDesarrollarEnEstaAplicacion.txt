@@ -1,0 +1,163 @@
+Guía de desarrollo — 
+Stack tecnológico
+
+Backend: Python 3.13 + FastAPI + SQLAlchemy + PostgreSQL
+Frontend: React + Vite + Bootstrap 5 + Bootstrap Icons + Axios + React Router
+
+COLEGIOS/
+├── backend/app/
+│   ├── main.py                  # Registro automático de routers
+│   ├── .env                     # DATABASE_URL, SECRET_KEY
+│   ├── core/
+│   │   ├── database.py          # Conexión PostgreSQL + get_db
+│   │   ├── security.py          # JWT: crear_token, verificar_token
+│   │   └── dependencies.py      # Inyección de dependencias
+│   └── modules/
+│       ├── publico/
+│       │   └── login/           # Autenticación + selección de rol + menú
+│       └── administracion/
+│           └── gestion_funcionalidades/
+│
+├── frontend/src/
+│   ├── main.jsx                 # Bootstrap + Bootstrap Icons + App
+│   ├── App.jsx                  # Rutas automáticas con import.meta.glob
+│   ├── index.css                # Layout + modal reutilizable
+│   ├── copiamain/               # Respaldo: App.jsx, index.css, main.jsx
+│   │   └── *.jsx / *.css        # Se copian sobre Vite en primera ejecución
+│   ├── core/
+│   │   ├── AuthContext.jsx      # Estado global: token, id_rol, nombre_rol, menu
+│   │   ├── axiosConfig.js       # baseURL + interceptor JWT
+│   │   ├── MainLayout.jsx       # Navbar + Sidebar + Outlet
+│   │   ├── Navbar.jsx           # Avatar + menú desplegable + cerrar sesión
+│   │   ├── Sidebar.jsx          # Menú dinámico por rol con acordeón
+│   │   └── PrivateRoute.jsx     # Protege rutas que requieren token
+│   └── modules/
+│       ├── publico/
+│       │   └── login/
+│       └── administracion/
+│           └── gestion_funcionalidades/
+│
+├── ejecutar.bat                 # Levanta backend y frontend
+└── crearFuncionalidad.bat       # Crea estructura de nueva funcionalidad
+
+********************************
+Estructura de una funcionalidad
+********************************
+Backend
+
+modules/[modulo]/[funcionalidad]/
+    __init__.py          # Obligatorio para que Python reconozca el módulo
+    router.py            # Endpoints FastAPI — debe definir variable: router = APIRouter()
+    service.py           # Lógica de negocio
+    schemas.py           # Modelos Pydantic (request/response)
+    repository.py        # Queries SQL con SQLAlchemy text()
+
+
+Frontend
+modules/[modulo]/[funcionalidad]/
+    components/          # Componentes JSX de la funcionalidad
+    pages/
+        index.jsx        # Página principal — debe tener export default
+    service.api.js       # Llamadas al backend con axios
+    estilos_propios.css  # Estilos exclusivos de la funcionalidad
+
+********************************
+Convención de endpoints
+/api/[carpeta_modulo]/[carpeta_funcionalidad]/[tabla]/{id}
+
+Ejemplos
+GET    /api/administracion/gestion_funcionalidades/modulos
+POST   /api/administracion/gestion_funcionalidades/modulos
+PUT    /api/administracion/gestion_funcionalidades/modulos/{id}
+DELETE /api/administracion/gestion_funcionalidades/modulos/{id}
+GET    /api/administracion/gestion_funcionalidades/modulos/{id}/funcionalidades
+POST   /api/publico/login/
+POST   /api/publico/login/seleccionar-rol
+
+
+
+*********************************
+Registro automático — sin tocar código base
+
+
+Backend — main.py
+Escanea automáticamente app/modules/**/router.py y registra cada router:
+
+Registro automático — sin tocar código base
+Backend — main.py
+Escanea automáticamente app/modules/**/router.py y registra cada router:
+
+pythonprefix = f"/api/{carpeta_modulo}/{carpeta_func}"
+app.include_router(router, prefix=prefix, tags=[tag])
+Condición: router.py debe definir router = APIRouter()
+
+Frontend — App.jsx
+Escanea automáticamente modules/**/pages/index.jsx con Vite:
+jsconst paginas = import.meta.glob('./modules/*/*/pages/index.jsx')
+// ./modules/administracion/gestion_funcionalidades/pages/index.jsx
+// → ruta: /app/administracion/gestion_funcionalidades
+Condición: index.jsx debe tener export default
+
+
+Crear nueva funcionalidad
+batcrearFuncionalidad.bat [modulo] [funcionalidad]
+crearFuncionalidad.bat administracion gestion_usuarios
+Crea automáticamente:
+
+backend/app/modules/administracion/gestion_usuarios/ con los 5 archivos Python
+frontend/src/modules/administracion/gestion_usuarios/ con components/, pages/index.jsx, service.api.js, estilos_propios.css
+doc/funcionalidades/gestion_usuarios.md
+
+Después de crear los archivos y escribir el código:
+
+El endpoint se registra automáticamente al reiniciar uvicorn
+La ruta React se registra automáticamente al guardar
+
+No hay que modificar main.py ni App.jsx
+
+
+************************
+Flujo del login
+*********************///
+POST /api/publico/login/
+    Body: { login, password }
+    ← { id_persona, token_temporal, roles: [{id_rol, nombre_rol}] }
+
+POST /api/publico/login/seleccionar-rol?id_persona=X
+    Body: { id_rol }
+    ← { access_token, id_persona, id_rol, nombre_rol, menu: [...] }
+El menú retorna:
+json[{
+    "id_modulo": 1,
+    "carpeta_modulo": "administracion",
+    "nombre_modulo": "Administración",
+    "funcionalidades": [{
+        "id_funcionalidad": 1,
+        "carpeta_funcionalidad": "gestion_funcionalidades",
+        "nombre_funcionalidad": "Gestión de Funcionalidades"
+    }]
+}]
+El Sidebar construye la ruta navegable:
+/app/[carpeta_modulo]/[carpeta_funcionalidad]
+/app/administracion/gestion_funcionalidades
+
+Primera ejecución del proyecto
+Al ejecutar ejecutar.bat por primera vez:
+
+Crea el venv Python e instala dependencias de requerimientosBackend.txt
+Crea el proyecto Vite en frontend_temp/, copia package.json, vite.config.js e index.html a frontend/
+Copia copiamain/App.jsx, copiamain/index.css, copiamain/main.jsx sobre los archivos generados por Vite
+Instala paquetes npm: bootstrap, bootstrap-icons, axios, react-router-dom
+Levanta backend en localhost:8000 y frontend en localhost:5173
+
+
+Modelo de base de datos — autenticación y menú
+
+sqlusuario (id_persona, login, password, estado)
+rol (id_rol, nombre_rol, descripcion)
+usuario_rol (id_persona, id_rol)
+modulo (id_modulo, carpeta_modulo, nombre_modulo, descripcion_modulo)
+funcionalidad (id_funcionalidad, carpeta_funcionalidad, nombre_funcionalidad,
+               descripcion_funcionalidad, id_modulo)
+rol_funcionalidad (id_rol, id_funcionalidad)
+

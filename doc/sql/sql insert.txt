@@ -82,10 +82,10 @@ VALUES
 
 -- Insertar los tres roles solicitados
 -- Se asume que el SERIAL iniciará en 1 (1: Administrador, 2: Profesor, 3: Estudiante)
-INSERT INTO rol (nombre_rol, descripcion) VALUES 
-('Administrador', 'Acceso total a la gestión de la plataforma'),
-('Profesor', 'Gestión de cursos, calificaciones y contenidos'),
-('Estudiante', 'Acceso a material de estudio y realización de actividades');
+INSERT INTO rol (id_rol,nombre_rol, descripcion) VALUES 
+(1,'Administrador', 'Acceso total a la gestión de la plataforma'),
+(2,'Profesor', 'Gestión de cursos, calificaciones y contenidos'),
+(3,'Estudiante', 'Acceso a material de estudio y realización de actividades');
 
 -- 3. Asignar los roles a los usuarios específicos
 -- Usuario 111 -> Administrador (ID 1)
@@ -101,29 +101,29 @@ VALUES
 (444, (SELECT id_rol FROM rol WHERE nombre_rol = 'Estudiante'));
 
 -- modulos
-INSERT INTO modulo (id_modulo, nombre_corto_modulo, nombre_modulo, descripcion_modulo) VALUES 
-(1, 'ADMIN', 'Administración', 'Gestión de usuarios, roles, configuración académica y matrícula '),
-(2, 'EVAL', 'Evaluación', 'Gestión de desempeños, registro de notas y reportes ');
+INSERT INTO modulo (id_modulo, carpeta_modulo, nombre_modulo, descripcion_modulo) VALUES 
+(1, 'administracion', 'Administración', 'Gestión de usuarios, roles, configuración académica y matrícula '),
+(2, 'evaluacion', 'Evaluación', 'Gestión de desempeños, registro de notas y reportes ');
 
 -- funcionalidades modulo de Administración
-INSERT INTO funcionalidad (id_funcionalidad, nombre_corto_funcionalidad, nombre_funcionalidad, descripcion_funcionalidad, id_modulo, ruta) VALUES 
-(101, 'USR_GESTION', 'Gestión de usuarios', 'CRUD de usuarios más asignación de roles al usuario seleccionado', 1, '/admin/usuarios'),
-(102, 'ROL_GESTION', 'Gestión de Roles', 'CRUD sobre Roles más asignación de permisos sobre funcionalidades', 1, '/admin/roles'),
-(103, 'MOD_GESTION', 'Gestión de módulos', 'CRUD sobre módulos y funcionalidades del sistema', 1, '/admin/modulos'),
-(104, 'PLAN_ESTUDIO', 'Plan de estudio', 'Asignaturas agrupadas por áreas en cada grado y nivel', 1, '/config/plan-estudio'),
-(105, 'ANIO_ESCOLAR', 'Planificación año', 'Crear Años escolares, periodos y activar año actual', 1, '/config/calendario'),
-(106, 'RESP_ACAD', 'Responsabilidad acad', 'Asignación de titular a grupos y docentes a materias', 1, '/config/responsabilidades'),
-(107, 'MATRICULA', 'Matricula', 'Registrar estudiante matriculado en año, grado y grupo', 1, '/matricula/registro'),
-(108, 'DOC_GESTION', 'Gestión de Docentes', 'Crear, modificar información de docentes', 1, '/matricula/docentes'),
-(109, 'EST_GESTION', 'Gestión estudiantes', 'Crear, modificar información de Estudiantes', 1, '/matricula/estudiantes');
+INSERT INTO funcionalidad (id_funcionalidad, carpeta_funcionalidad, nombre_funcionalidad, descripcion_funcionalidad, id_modulo) VALUES 
+(101, 'USR_GESTION', 'Gestión de usuarios', 'CRUD de usuarios más asignación de roles al usuario seleccionado', 1),
+(102, 'ROL_GESTION', 'Gestión de Roles', 'CRUD sobre Roles más asignación de permisos sobre funcionalidades', 1),
+(103, 'gestion_funcionalidades', 'Módulos y Funcionalidades', 'CRUD sobre módulos y funcionalidades del sistema', 1),
+(104, 'PLAN_ESTUDIO', 'Plan de estudio', 'Asignaturas agrupadas por áreas en cada grado y nivel', 1),
+(105, 'ANIO_ESCOLAR', 'Planificación año', 'Crear Años escolares, periodos y activar año actual', 1),
+(106, 'RESP_ACAD', 'Responsabilidad acad', 'Asignación de titular a grupos y docentes a materias', 1),
+(107, 'MATRICULA', 'Matricula', 'Registrar estudiante matriculado en año, grado y grupo', 1),
+(108, 'DOC_GESTION', 'Gestión de Docentes', 'Crear, modificar información de docentes', 1),
+(109, 'EST_GESTION', 'Gestión estudiantes', 'Crear, modificar información de Estudiantes', 1);
 
 -- funcionalidades modulo de evaluacion
 
-INSERT INTO funcionalidad (id_funcionalidad, nombre_corto_funcionalidad, nombre_funcionalidad, descripcion_funcionalidad, id_modulo, ruta) VALUES 
-(201, 'DESEMP_PER', 'Desempeños periodo', 'Docente selecciona, edita o crea desempeños para la asignatura', 2, '/eval/desempenos'),
-(202, 'NOTAS_PER', 'Registro de notas', 'Registrar nota definitiva de una Asignatura en el periodo', 2, '/eval/notas'),
-(203, 'COND_PER', 'Registro Conducta', 'Titular registra nota de Conducta y observaciones', 2, '/eval/conducta'),
-(204, 'BOLETIN_GEN', 'Generación de Boletín', 'Generar reportes de calificaciones de los estudiantes del grupo', 2, '/eval/reportes');
+INSERT INTO funcionalidad (id_funcionalidad, carpeta_funcionalidad, nombre_funcionalidad, descripcion_funcionalidad, id_modulo) VALUES 
+(201, 'DESEMP_PER', 'Desempeños periodo', 'Docente selecciona, edita o crea desempeños para la asignatura', 2),
+(202, 'NOTAS_PER', 'Registro de notas', 'Registrar nota definitiva de una Asignatura en el periodo', 2),
+(203, 'COND_PER', 'Registro Conducta', 'Titular registra nota de Conducta y observaciones', 2),
+(204, 'BOLETIN_GEN', 'Generación de Boletín', 'Generar reportes de calificaciones de los estudiantes del grupo',2);
 
 -- permisos para Administrador
 -- Acceso a todas las funcionalidades del módulo de Administración (101 a 109)

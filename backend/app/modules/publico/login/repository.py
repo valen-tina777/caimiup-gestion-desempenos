@@ -26,12 +26,11 @@ def obtener_menu_por_rol(db: Session, id_rol: int) -> list:
     sql = text("""
         SELECT
             m.id_modulo,
-            m.nombre_corto_modulo     AS nombre_corto_modulo,
+            m.carpeta_modulo,
             m.nombre_modulo,
             f.id_funcionalidad,
-            f.nombre_corto_funcionalidad AS nombre_corto,
-            f.nombre_funcionalidad,
-            f.ruta
+            f.carpeta_funcionalidad,
+            f.nombre_funcionalidad
         FROM modulo m
         INNER JOIN funcionalidad f      ON f.id_modulo = m.id_modulo
         INNER JOIN rol_funcionalidad rf ON rf.id_funcionalidad = f.id_funcionalidad
