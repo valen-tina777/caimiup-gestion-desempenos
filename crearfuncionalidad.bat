@@ -87,6 +87,5 @@ echo   Modulo:        %MODULO%
 echo   Funcionalidad: %FUNCIONALIDAD%
 echo ==========================================
 echo.
-echo Recuerde registrar el router en backend\app\main.py
 echo.
 pause
