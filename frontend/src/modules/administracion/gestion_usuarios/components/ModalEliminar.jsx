@@ -16,11 +16,15 @@ export default function ModalEliminar({ usuario, onConfirmar, onCerrar, cargando
           </div>
           <div className="modal-body text-center py-4">
             <i className="bi bi-person-x text-danger" style={{ fontSize: "2.5rem" }} />
+         
             <p className="mt-3 mb-1">
-              ¿Deseas eliminar al usuario <strong>{usuario.nombres} {usuario.apellidos}</strong>?
+              ¿Deseas eliminar el acceso de <strong>{usuario.nombres} {usuario.apellidos}</strong>?
             </p>
             <p className="text-muted small">Login: <strong>{usuario.login}</strong></p>
-            <p className="text-danger small mb-0">Esta acción no se puede deshacer.</p>
+            <p className="text-muted small mb-0">
+              La persona seguirá registrada en el sistema. Solo se eliminarán sus credenciales y roles.
+            </p>
+          
           </div>
           <div className="modal-footer py-2 justify-content-center gap-2">
             <button className="btn btn-sm btn-secondary" onClick={onCerrar}>

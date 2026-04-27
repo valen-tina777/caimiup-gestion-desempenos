@@ -1,9 +1,9 @@
-from pydantic import BaseModel, EmailStr
+from pydantic import BaseModel
 from typing import Optional, List
 from datetime import date, datetime
 
 
-# ── Persona ──────────────────────────────────────────────────────────────────
+# ── Persona ───────────────────────────────────────────────────────────────────
 
 class PersonaBase(BaseModel):
     tipo_documento_identidad: Optional[str] = "CC"
@@ -21,83 +21,72 @@ class PersonaBase(BaseModel):
     tipo_sangre: Optional[str] = None
 
 
-# ── Usuario ───────────────────────────────────────────────────────────────────
+# Crear solo persona (sin acceso al sistema)
+class PersonaCrear(PersonaBase):
+    pass
 
-class UsuarioCrear(PersonaBase):
+
+# Crear persona + usuario en un solo paso
+class PersonaYUsuarioCrear(PersonaBase):
     login: str
     password: str
     estado: Optional[str] = "Activo"
 
 
-class UsuarioActualizar(PersonaBase):
-    login: str
+# Editar persona (datos personales). Login/password opcionales (solo si tiene usuario)
+class PersonaActualizar(PersonaBase):
+    login: Optional[str] = None
+    password: Optional[str] = None
     estado: Optional[str] = "Activo"
-    password: Optional[str] = None   # None = no cambiar
 
+
+# Crear acceso para persona que ya existe en la BD
+class CrearAcceso(BaseModel):
+    login: str
+    password: str
+    estado: Optional[str] = "Activo"
+
+
+# ── Roles ─────────────────────────────────────────────────────────────────────
 
 class UsuarioRolItem(BaseModel):
     id_rol: int
     nombre_rol: str
     fecha_asignacion: Optional[datetime] = None
 
-    class Config:
-        from_attributes = True
-
-
-class UsuarioListItem(BaseModel):
-    id_persona: int
-    numero_documento_identidad: str
-    nombres: str
-    apellidos: str
-    email: Optional[str]
-    telefono: Optional[str]
-    login: str
-    estado: str
-    roles: List[UsuarioRolItem] = []
-
-    class Config:
-        from_attributes = True
-
-
-class UsuarioDetalle(UsuarioListItem):
-    tipo_documento_identidad: Optional[str]
-    fecha_nacimiento: Optional[date]
-    estado_civil: Optional[str]
-    pais_residencia: Optional[str]
-    departamento_residencia: Optional[str]
-    ciudad_residencia: Optional[str]
-    direccion: Optional[str]
-    tipo_sangre: Optional[str]
-
-    class Config:
-        from_attributes = True
-
-
-# ── Paginación ────────────────────────────────────────────────────────────────
-
-class UsuarioPaginado(BaseModel):
-    total: int
-    pagina: int
-    por_pagina: int
-    datos: List[UsuarioListItem]
-
-
-# ── Roles ─────────────────────────────────────────────────────────────────────
 
 class RolItem(BaseModel):
     id_rol: int
     nombre_rol: str
     descripcion: Optional[str] = None
 
-    class Config:
-        from_attributes = True
-
 
 class AsignarRol(BaseModel):
     id_rol: int
 
 
-# ── Respuesta genérica ────────────────────────────────────────────────────────
+# ── Respuestas ────────────────────────────────────────────────────────────────
+
+class PersonaListItem(BaseModel):
+    id_persona: int
+    tipo_documento_identidad: Optional[str]
+    numero_documento_identidad: str
+    nombres: str
+    apellidos: str
+    email: Optional[str]
+    telefono: Optional[str]
+    # Campos de usuario — None si no tiene acceso
+    login: Optional[str]
+    estado: Optional[str]
+    roles: List[UsuarioRolItem] = []
+
+
+class PersonaPaginada(BaseModel):
+    total: int
+    pagina: int
+    por_pagina: int
+    datos: List[PersonaListItem]
+
 
 class Mensaje(BaseModel):
     mensaje: str

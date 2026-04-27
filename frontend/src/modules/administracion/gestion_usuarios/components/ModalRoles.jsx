@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { listarRoles, asignarRol, quitarRol, obtenerUsuario } from "../service.api";
+import { listarRoles, asignarRol, quitarRol, obtenerPersona } from "../service.api";
 
 export default function ModalRoles({ usuario, onCerrar }) {
   const [rolesDisponibles, setRolesDisponibles] = useState([]);
@@ -13,7 +13,7 @@ export default function ModalRoles({ usuario, onCerrar }) {
     try {
       const [todosRoles, u] = await Promise.all([
         listarRoles(),
-        obtenerUsuario(usuario.id_persona),
+        obtenerPersona(usuario.id_persona),
       ]);
       const asignados = u.roles || [];
       const asignadosIds = new Set(asignados.map((r) => r.id_rol));
