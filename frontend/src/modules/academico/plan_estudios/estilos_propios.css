@@ -1,0 +1,122 @@
+/* ── Plan de Estudios ────────────────────────────────────────────────────────── */
+
+.pe-selector {
+  background: #f0f9ff;
+  border: 1px solid #bae6fd;
+  border-radius: 0.65rem;
+  padding: 1rem 1.25rem;
+  margin-bottom: 1.25rem;
+}
+
+/* Tarjeta de área */
+.pe-area-card {
+  border: 1px solid #e0e7ff;
+  border-radius: 0.65rem;
+  margin-bottom: 1rem;
+  overflow: hidden;
+  box-shadow: 0 1px 6px rgba(0,0,0,.05);
+}
+
+.pe-area-header {
+  background: linear-gradient(90deg, #4f46e5 0%, #7c3aed 100%);
+  color: #fff;
+  padding: 0.55rem 1rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+.pe-area-header h6 {
+  margin: 0;
+  font-size: 0.9rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+}
+
+/* Tabla asignaturas dentro del área */
+.pe-asig-table thead th {
+  background: #eef2ff;
+  font-size: 0.75rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: #4338ca;
+  border-bottom: 2px solid #c7d2fe;
+}
+
+.pe-asig-table td {
+  vertical-align: middle;
+  font-size: 0.855rem;
+}
+
+.pe-asig-table tbody tr:hover { background: #f5f3ff; }
+
+/* Badge intensidad horaria */
+.badge-horas {
+  font-size: 0.68rem;
+  padding: 0.15rem 0.5rem;
+  border-radius: 999px;
+  background: #e0e7ff;
+  color: #3730a3;
+  font-weight: 700;
+}
+
+/* Badge desempeños */
+.badge-desemp {
+  font-size: 0.68rem;
+  padding: 0.15rem 0.5rem;
+  border-radius: 999px;
+  background: #fce7f3;
+  color: #9d174d;
+  font-weight: 700;
+  cursor: pointer;
+}
+.badge-desemp:hover { background: #fbcfe8; }
+
+/* Estado vacío */
+.pe-empty {
+  text-align: center;
+  padding: 3rem 0;
+  color: #9ca3af;
+}
+
+/* Selector combos */
+.pe-combo {
+  border: 1px solid #bae6fd;
+  border-radius: 0.4rem;
+  font-size: 0.875rem;
+  padding: 0.35rem 0.65rem;
+  color: #0c4a6e;
+  background: #fff;
+  min-width: 200px;
+}
+
+/* Desempeños list en modal */
+.desemp-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  max-height: 300px;
+  overflow-y: auto;
+}
+
+.desemp-list li {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.5rem;
+  padding: 0.45rem 0.5rem;
+  border-bottom: 1px solid #f3f4f6;
+  font-size: 0.855rem;
+}
+
+.desemp-list li:last-child { border-bottom: none; }
+.desemp-list li:hover { background: #faf5ff; }
+
+.desemp-edit-input {
+  flex: 1;
+  border: 1px solid #c4b5fd;
+  border-radius: 0.3rem;
+  padding: 0.2rem 0.4rem;
+  font-size: 0.84rem;
+}
