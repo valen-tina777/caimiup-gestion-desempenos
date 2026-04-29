@@ -205,17 +205,21 @@ export default function PlanEstudios() {
                   onClick={() => { setErrorModal(""); setModalAsig({ id_area: area.id_area, areaNombre: area.nombre_area }); }}>
                   <i className="bi bi-journal-plus" />
                 </button>
-                <button className="btn btn-sm btn-light btn-outline-light py-0 px-2"
+
+                <button className="btn btn-sm btn-outline-secondary py-0 px-2"
                   title="Editar área"
                   onClick={() => { setErrorModal(""); setModalArea(area); }}>
                   <i className="bi bi-pencil" />
                 </button>
-                <button className="btn btn-sm btn-outline-light py-0 px-2"
+
+                <button className="btn btn-sm btn-outline-secondary py-0 px-2"
                   style={{ borderColor: "#fca5a5", color: "#fca5a5" }}
                   title="Eliminar área"
                   onClick={() => setModalConfirmar({ tipo: "area", item: area })}>
                   <i className="bi bi-trash" />
                 </button>
+
+                
               </div>
             </div>
 
@@ -269,11 +273,13 @@ export default function PlanEstudios() {
                         </td>
                         <td>
                           <div className="d-flex gap-1 justify-content-center">
+                            
                             <button className="btn btn-sm btn-outline-primary"
                               title="Editar asignatura"
                               onClick={() => { setErrorModal(""); setModalAsig({ id_area: area.id_area, areaNombre: area.nombre_area, asignatura: asig }); }}>
                               <i className="bi bi-pencil" />
                             </button>
+
                             <button className="btn btn-sm btn-outline-danger"
                               title="Eliminar asignatura"
                               onClick={() => setModalConfirmar({ tipo: "asignatura", item: asig })}>
