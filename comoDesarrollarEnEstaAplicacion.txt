@@ -66,13 +66,10 @@ Convención de endpoints
 /api/[carpeta_modulo]/[carpeta_funcionalidad]/[tabla]/{id}
 
 Ejemplos
-GET    /api/administracion/gestion_funcionalidades/modulos
-POST   /api/administracion/gestion_funcionalidades/modulos
-PUT    /api/administracion/gestion_funcionalidades/modulos/{id}
-DELETE /api/administracion/gestion_funcionalidades/modulos/{id}
-GET    /api/administracion/gestion_funcionalidades/modulos/{id}/funcionalidades
-POST   /api/publico/login/
-POST   /api/publico/login/seleccionar-rol
+GET    /api/administracion/gestion_funcionalidades/tabla
+POST   /api/administracion/gestion_funcionalidades/tabla
+PUT    /api/administracion/gestion_funcionalidades/tabla/{id}
+DELETE /api/administracion/gestion_funcionalidades/tabla/{id}
 
 
 

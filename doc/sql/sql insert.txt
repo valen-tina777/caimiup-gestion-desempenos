@@ -115,7 +115,7 @@ INSERT INTO funcionalidad (id_funcionalidad, carpeta_funcionalidad, nombre_funci
 
 
 (5, 'plan_estudios', 'Plan de estudio', 'Asignaturas agrupadas por áreas en cada grado y nivel', 2),
-(6, 'plan_anual', 'Planificación año', 'Crear Años escolares, periodos y activar año actual', 2),
+(6, 'anio_escolar', 'Planificación año Escolar', 'Crear Años escolares, periodos y activar año actual', 2),
 (7, 'responsabilidad_academica', 'Responsabilidad academica', 'Asignación de titular a grupos y docentes a materias', 2),
 (8, 'matricula', 'Matricula', 'Registrar estudiante matriculado en año, grado y grupo', 2),
 (9, 'gestion_docentes', 'Gestión de Docentes', 'Crear, modificar información de docentes', 2),
