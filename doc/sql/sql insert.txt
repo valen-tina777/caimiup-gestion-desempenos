@@ -113,17 +113,16 @@ INSERT INTO funcionalidad (id_funcionalidad, carpeta_funcionalidad, nombre_funci
 (2, 'gestion_roles', 'Gestión de Roles', 'Roles más asignación de permisos sobre funcionalidades', 1),
 (3, 'gestion_funcionalidades', 'Módulos y Funcionalidades', 'CRUD sobre módulos y funcionalidades del sistema', 1),
 
+-- funcionalidades modulo academico
 
 (5, 'plan_estudios', 'Plan de estudio', 'Asignaturas agrupadas por áreas en cada grado y nivel', 2),
 (6, 'anio_escolar', 'Planificación año Escolar', 'Crear Años escolares, periodos y activar año actual', 2),
 (7, 'responsabilidad_academica', 'Responsabilidad academica', 'Asignación de titular a grupos y docentes a materias', 2),
 (8, 'matricula', 'Matricula', 'Registrar estudiante matriculado en año, grado y grupo', 2),
 (9, 'gestion_docentes', 'Gestión de Docentes', 'Crear, modificar información de docentes', 2),
-(10, 'gestion_estudiantes', 'Gestión estudiantes', 'Crear, modificar información de Estudiantes', 2);
+(10, 'gestion_estudiantes', 'Gestión estudiantes', 'Crear, modificar información de Estudiantes', 2),
 
 -- funcionalidades modulo de evaluacion
-
-INSERT INTO funcionalidad (id_funcionalidad, carpeta_funcionalidad, nombre_funcionalidad, descripcion_funcionalidad, id_modulo) VALUES 
 (20, 'desempenios_periodo', 'Desempeños por periodo', 'Docente selecciona, edita o crea desempeños para la asignatura', 2),
 (21, 'notas_perido', 'Registro de notas', 'Registrar nota definitiva de una Asignatura en el periodo', 2),
 (22, 'conducta_periodo', 'Registro Conducta', 'Titular registra nota de Conducta y observaciones', 2),

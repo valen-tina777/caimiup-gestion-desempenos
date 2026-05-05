@@ -1,5 +1,10 @@
-import axios from "../../../core/axiosConfig";
-const BASE = "/academico/anio_escolar";
+//import axios from "../../../core/axiosConfig";
+//const BASE = "/academico/anio_escolar";
+
+import axios, { getModuleBase } from '../../../core/axiosConfig';
+
+// Se autogenera como "/administracion/gestion_grupos"
+const BASE = getModuleBase(import.meta.url);
 
 // ── Años ──────────────────────────────────────────────────────────────────────
 export const listarAnios    = (params)       => axios.get(`${BASE}/anios`, { params }).then(r => r.data);

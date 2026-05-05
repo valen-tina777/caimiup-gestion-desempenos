@@ -1,0 +1,195 @@
+/* ── Gestion Grupos ── */
+
+.gg-header-card {
+  background: linear-gradient(135deg, #1e3a5f 0%, #2d6a9f 100%);
+  border-radius: 12px;
+  color: #fff;
+  padding: 1.25rem 1.5rem;
+  margin-bottom: 1.5rem;
+  box-shadow: 0 4px 18px rgba(30, 58, 95, 0.25);
+}
+
+.gg-header-card .badge-estado {
+  font-size: 0.75rem;
+  padding: 0.35em 0.8em;
+  border-radius: 20px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+}
+
+.gg-selectors {
+  background: #f8fafc;
+  border: 1px solid #dee2e6;
+  border-radius: 10px;
+  padding: 1rem 1.25rem;
+  margin-bottom: 1.5rem;
+}
+
+/* ── Grado panel ── */
+.gg-grado-panel {
+  border: 1px solid #dee2e6;
+  border-radius: 10px;
+  margin-bottom: 1rem;
+  overflow: hidden;
+  transition: box-shadow 0.2s;
+}
+
+.gg-grado-panel:hover {
+  box-shadow: 0 2px 12px rgba(0,0,0,0.08);
+}
+
+.gg-grado-header {
+  background: #e9f0f8;
+  padding: 0.65rem 1rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  cursor: pointer;
+  user-select: none;
+  border-bottom: 1px solid #dee2e6;
+}
+
+.gg-grado-header:hover {
+  background: #d6e4f5;
+}
+
+.gg-grado-title {
+  font-weight: 700;
+  color: #1e3a5f;
+  font-size: 0.95rem;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.gg-grado-body {
+  padding: 0.75rem 1rem 1rem;
+  background: #fff;
+}
+
+/* ── Grupo card ── */
+.gg-grupo-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-top: 0.5rem;
+}
+
+.gg-grupo-card {
+  border: 1.5px solid #cbd5e0;
+  border-radius: 9px;
+  padding: 0.75rem 1rem;
+  min-width: 200px;
+  max-width: 240px;
+  flex: 1 1 200px;
+  background: #fff;
+  transition: border-color 0.2s, box-shadow 0.2s;
+  position: relative;
+}
+
+.gg-grupo-card:hover {
+  border-color: #2d6a9f;
+  box-shadow: 0 2px 10px rgba(45, 106, 159, 0.15);
+}
+
+.gg-grupo-nombre {
+  font-size: 1.2rem;
+  font-weight: 700;
+  color: #1e3a5f;
+  letter-spacing: 0.02em;
+}
+
+.gg-grupo-info {
+  font-size: 0.78rem;
+  color: #6c757d;
+  margin-top: 0.2rem;
+}
+
+.gg-grupo-docente {
+  font-size: 0.8rem;
+  color: #2d6a9f;
+  margin-top: 0.35rem;
+  display: flex;
+  align-items: center;
+  gap: 0.3rem;
+}
+
+.gg-grupo-actions {
+  display: flex;
+  gap: 0.3rem;
+  margin-top: 0.6rem;
+}
+
+.gg-btn-add-grupo {
+  border: 2px dashed #2d6a9f;
+  border-radius: 9px;
+  min-width: 120px;
+  color: #2d6a9f;
+  background: transparent;
+  font-weight: 600;
+  font-size: 0.85rem;
+  padding: 0.75rem 1rem;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  transition: background 0.2s;
+}
+
+.gg-btn-add-grupo:hover {
+  background: #e9f0f8;
+}
+
+/* ── Estado badges ── */
+.badge-planeado   { background: #a8c5e8; color: #1e3a5f; }
+.badge-activo     { background: #c6f6d5; color: #1a6b3c; }
+.badge-cerrado    { background: #fed7d7; color: #9b1c1c; }
+
+/* ── Modal asignaturas ── */
+.gg-asignatura-area-title {
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.07em;
+  color: #6c757d;
+  margin-top: 1rem;
+  margin-bottom: 0.35rem;
+  padding-bottom: 0.25rem;
+  border-bottom: 1px solid #e2e8f0;
+}
+
+.gg-asignatura-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.45rem 0;
+  border-bottom: 1px solid #f1f5f9;
+  gap: 0.75rem;
+}
+
+.gg-asignatura-nombre {
+  font-size: 0.875rem;
+  color: #2d3748;
+  flex: 1;
+}
+
+.gg-asignatura-select {
+  min-width: 200px;
+  font-size: 0.8rem;
+}
+
+/* ── Empty state ── */
+.gg-empty {
+  text-align: center;
+  color: #a0aec0;
+  padding: 1.5rem 0;
+  font-size: 0.9rem;
+}
+
+.gg-spinner-overlay {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 2rem;
+}

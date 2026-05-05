@@ -1,6 +1,6 @@
-Guía de desarrollo — 
-Stack tecnológico
+Guía de desarrollo por funcionalidades totalmente desacopladas
 
+Stack tecnológico:
 Backend: Python 3.13 + FastAPI + SQLAlchemy + PostgreSQL
 Frontend: React + Vite + Bootstrap 5 + Bootstrap Icons + Axios + React Router
 
@@ -49,7 +49,7 @@ modules/[modulo]/[funcionalidad]/
     __init__.py          # Obligatorio para que Python reconozca el módulo
     router.py            # Endpoints FastAPI — debe definir variable: router = APIRouter()
     service.py           # Lógica de negocio
-    schemas.py           # Modelos Pydantic (request/response)
+    schemas.py           # Modelos Pydantic (request/response) importando from typing import Optional, List
     repository.py        # Queries SQL con SQLAlchemy text()
 
 
@@ -60,6 +60,13 @@ modules/[modulo]/[funcionalidad]/
         index.jsx        # Página principal — debe tener export default
     service.api.js       # Llamadas al backend con axios
     estilos_propios.css  # Estilos exclusivos de la funcionalidad
+
+service.api.js  construye el urlbase mediante las siguiente funcion:
+ 
+import axios, { getModuleBase } from '../../../core/axiosConfig';
+const BASE = getModuleBase(import.meta.url);
+generando en BASE  /api/[carpeta_modulo]/[carpeta_funcionalidad]/
+
 
 ********************************
 Convención de endpoints
