@@ -121,6 +121,7 @@ INSERT INTO funcionalidad (id_funcionalidad, carpeta_funcionalidad, nombre_funci
 (8, 'matricula', 'Matricula', 'Registrar estudiante matriculado en año, grado y grupo', 2),
 (9, 'gestion_docentes', 'Gestión de Docentes', 'Crear, modificar información de docentes', 2),
 (10, 'gestion_estudiantes', 'Gestión estudiantes', 'Crear, modificar información de Estudiantes', 2),
+(11, 'asignacion_grupos', 'Asignacion a Grupos', 'Asignar estudiantes a grupos', 2),
 
 -- funcionalidades modulo de evaluacion
 (20, 'desempenios_periodo', 'Desempeños por periodo', 'Docente selecciona, edita o crea desempeños para la asignatura', 2),

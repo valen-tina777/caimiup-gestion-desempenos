@@ -1,0 +1,207 @@
+/* ── Asignacion Grupos ── */
+
+.ag-header-card {
+  background: linear-gradient(135deg, #1a4731 0%, #2d7a50 100%);
+  border-radius: 12px;
+  color: #fff;
+  padding: 1.25rem 1.5rem;
+  margin-bottom: 1.5rem;
+  box-shadow: 0 4px 18px rgba(26, 71, 49, 0.25);
+}
+
+.ag-selectors {
+  background: #f8fafc;
+  border: 1px solid #dee2e6;
+  border-radius: 10px;
+  padding: 1rem 1.25rem;
+  margin-bottom: 1.5rem;
+}
+
+/* ── Panel automático ── */
+.ag-auto-card {
+  background: #fff;
+  border: 1px solid #dee2e6;
+  border-radius: 10px;
+  padding: 1.25rem 1.5rem;
+  margin-bottom: 1.5rem;
+}
+
+.ag-auto-card h6 {
+  color: #1a4731;
+  font-weight: 700;
+}
+
+.ag-resumen-table th {
+  background: #e8f5ee;
+  color: #1a4731;
+  font-size: 0.8rem;
+  font-weight: 700;
+}
+
+.ag-resumen-table td {
+  font-size: 0.85rem;
+  vertical-align: middle;
+}
+
+/* ── Grado panel ── */
+.ag-grado-panel {
+  border: 1px solid #dee2e6;
+  border-radius: 10px;
+  margin-bottom: 1rem;
+  overflow: hidden;
+}
+
+.ag-grado-header {
+  background: #e8f5ee;
+  padding: 0.65rem 1rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  cursor: pointer;
+  user-select: none;
+  border-bottom: 1px solid #dee2e6;
+}
+
+.ag-grado-header:hover { background: #d1ead9; }
+
+.ag-grado-title {
+  font-weight: 700;
+  color: #1a4731;
+  font-size: 0.95rem;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.ag-grado-body {
+  padding: 0.75rem 1rem 1rem;
+  background: #fff;
+}
+
+/* ── Grupo card ── */
+.ag-grupo-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-top: 0.5rem;
+}
+
+.ag-grupo-card {
+  border: 1.5px solid #cbd5e0;
+  border-radius: 9px;
+  padding: 0.85rem 1rem;
+  min-width: 180px;
+  max-width: 230px;
+  flex: 1 1 180px;
+  background: #fff;
+  cursor: pointer;
+  transition: border-color 0.2s, box-shadow 0.2s, background 0.2s;
+}
+
+.ag-grupo-card:hover {
+  border-color: #2d7a50;
+  box-shadow: 0 2px 10px rgba(45, 122, 80, 0.18);
+  background: #f0faf4;
+}
+
+.ag-grupo-nombre {
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: #1a4731;
+}
+
+.ag-grupo-info {
+  font-size: 0.78rem;
+  color: #6c757d;
+  margin-top: 0.2rem;
+}
+
+.ag-cupo-bar {
+  height: 6px;
+  border-radius: 3px;
+  background: #e2e8f0;
+  margin-top: 0.5rem;
+  overflow: hidden;
+}
+
+.ag-cupo-fill {
+  height: 100%;
+  border-radius: 3px;
+  transition: width 0.4s;
+}
+
+.ag-cupo-ok    { background: #48bb78; }
+.ag-cupo-medio { background: #ed8936; }
+.ag-cupo-lleno { background: #e53e3e; }
+
+.ag-cupo-texto {
+  font-size: 0.75rem;
+  margin-top: 0.25rem;
+  color: #4a5568;
+}
+
+/* ── Modal estudiantes ── */
+.ag-col-header {
+  font-size: 0.8rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  padding: 0.4rem 0.75rem;
+  border-radius: 6px;
+  margin-bottom: 0.5rem;
+}
+
+.ag-col-header-asignados   { background: #c6f6d5; color: #1a4731; }
+.ag-col-header-disponibles { background: #bee3f8; color: #1a365d; }
+
+.ag-student-list {
+  min-height: 300px;
+  max-height: 420px;
+  overflow-y: auto;
+  border: 1px solid #e2e8f0;
+  border-radius: 8px;
+  padding: 0.25rem;
+}
+
+.ag-student-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.4rem 0.6rem;
+  border-radius: 6px;
+  font-size: 0.82rem;
+  transition: background 0.15s;
+  gap: 0.5rem;
+}
+
+.ag-student-item:hover { background: #f7fafc; }
+
+.ag-student-nombre {
+  flex: 1;
+  color: #2d3748;
+  font-weight: 500;
+}
+
+.ag-student-doc {
+  font-size: 0.72rem;
+  color: #a0aec0;
+}
+
+.ag-empty-list {
+  text-align: center;
+  color: #a0aec0;
+  padding: 2rem 0;
+  font-size: 0.85rem;
+}
+
+.ag-search-input {
+  font-size: 0.82rem;
+  margin-bottom: 0.5rem;
+}
+
+.ag-spinner-overlay {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 2rem;
+}

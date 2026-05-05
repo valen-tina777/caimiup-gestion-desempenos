@@ -65,8 +65,8 @@ modules/[modulo]/[funcionalidad]/
 service.api.js  construye el urlbase mediante las siguiente funcion:
  
 import axios, { getModuleBase } from '../../../core/axiosConfig';
-const BASE = getModuleBase(import.meta.url);
-
+const BASE = getModuleBase(import.meta.url); retorna en BASE `/${modulo}/${funcionalidad}` 
+ 
 
 ********************************
 Convención de endpoints
