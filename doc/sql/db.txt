@@ -239,7 +239,8 @@ CREATE TABLE matricula_acudiente (
 CREATE TABLE desempenio_grupo_periodo (
     id_desempenio INT REFERENCES desempenio(id_desempenio),
     id_grupo INT NOT NULL REFERENCES grupo(id_grupo),
-    id_periodo INT NOT NULL REFERENCES periodo(id_periodo)
+    id_periodo INT NOT NULL REFERENCES periodo(id_periodo),
+    PRIMARY KEY (id_desempenio, id_grupo, id_periodo)
 );
 
 -- =========================

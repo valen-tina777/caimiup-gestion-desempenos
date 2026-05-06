@@ -78,4 +78,13 @@ POST   /api/administracion/gestion_funcionalidades/tabla
 PUT    /api/administracion/gestion_funcionalidades/tabla/{id}
 DELETE /api/administracion/gestion_funcionalidades/tabla/{id}
 
+*****************
+Cualquier funcionalidad que requiera el id del usuario y el id del rol con el se inicia sesion
+se puede obtener asi:
+from app.core.dependencies import get_current_user
+user: dict = Depends(get_current_user)
+# user["id_persona"], user["id_rol"]
+
+
+
 

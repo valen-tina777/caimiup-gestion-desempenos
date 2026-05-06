@@ -122,7 +122,7 @@ No hay que modificar main.py ni App.jsx
 
 ************************
 Flujo del login
-*********************///
+************************
 POST /api/publico/login/
     Body: { login, password }
     ← { id_persona, token_temporal, roles: [{id_rol, nombre_rol}] }
@@ -164,4 +164,11 @@ modulo (id_modulo, carpeta_modulo, nombre_modulo, descripcion_modulo)
 funcionalidad (id_funcionalidad, carpeta_funcionalidad, nombre_funcionalidad,
                descripcion_funcionalidad, id_modulo)
 rol_funcionalidad (id_rol, id_funcionalidad)
+
+*****************
+Cualquier funcionalidad que requiera el id del usuario y el id del rol con el se inicia sesion
+se puede obtener asi:
+from app.core.dependencies import get_current_user
+user: dict = Depends(get_current_user)
+# user["id_persona"], user["id_rol"]
 
