@@ -1,4 +1,3 @@
-// frontend/src/App.jsx
 import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom'
 import { AuthProvider } from './core/AuthContext'
 import MainLayout from './core/MainLayout'
@@ -10,8 +9,6 @@ import { lazy, Suspense } from 'react'
 const paginas = import.meta.glob('./modules/*/*/pages/index.jsx')
 
 // Convierte la ruta del archivo en la ruta de la URL
-// ./modules/administracion/gestion_funcionalidades/pages/index.jsx
-//   → /app/administracion/gestion_funcionalidades
 function archivoARuta(ruta) {
   const match = ruta.match(/\.\/modules\/(.+?)\/(.+?)\/pages\/index\.jsx/)
   if (!match) return null
